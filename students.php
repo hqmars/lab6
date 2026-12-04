@@ -3,12 +3,10 @@ require "config.php";
 // reply in JSON
 header("Content-Type: application/json; charset=UTF-8");
 
-$method = $_SERVER["REQUEST_METHOD"];    // GET, POST, PUT or DELETE
-$id     = isset($_GET["id"]) ? (int) $_GET["id"] : null;   // ?id=1
-// the JSON body sent by the client, as an array
+$method = $_SERVER["REQUEST_METHOD"];    
+$id     = isset($_GET["id"]) ? (int) $_GET["id"] : null;  
 $input  = json_decode(file_get_contents("php://input"), true);
 
-// find one student by id (returns false if not found)
 function findStudent($pdo, $id) {
     $stmt = $pdo->prepare("SELECT * FROM students WHERE id = ?");
     $stmt->execute([$id]);
@@ -87,10 +85,10 @@ case "DELETE":                                // delete
     }
     $stmt = $pdo->prepare("DELETE FROM students WHERE id = ?");
     $stmt->execute([$id]);
-    http_response_code(204);                  // success, no body
+    http_response_code(204);                  
     break;
 
-default:                                      // any other method
+default:                                      
     http_response_code(405);
     echo json_encode(["error" => "Method not allowed"]);
 }
