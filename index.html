@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Student List</title>
+
+    <style>
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      th,
+      td {
+        border: 1px solid black;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background-color: lightgrey;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Student List</h1>
+    <h2>Current Temperature at UTHM</h2>
+    <p id="temp">Loading...</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Programme</th>
+          <th>Email</th>
+          <th>Phone</th>
+        </tr>
+      </thead>
+
+      <tbody id="students"></tbody>
+    </table>
+
+    <script>
+      async function loadStudents() {
+        const res = await fetch("students.php");
+        const data = await res.json();
+
+        data.forEach((student) => {
+          const row = document.createElement("tr");
+
+          const values = [
+            student.id,
+            student.name,
+            student.programme,
+            student.email,
+            student.phone,
+          ];
+
+          values.forEach((value) => {
+            const cell = document.createElement("td");
+            cell.textContent = value ?? "-";
+            row.appendChild(cell);
+          });
+
+          document.querySelector("#students").appendChild(row);
+        });
+      }
+
+      loadStudents();
+
+      async function showTemperature() {
+        const url =
+          "https://api.open-meteo.com/v1/forecast" +
+          "?latitude=1.86&longitude=103.09" +
+          "&current=temperature_2m";
+
+        const res = await fetch(url);
+
+        if (!res.ok) {
+          document.querySelector("#temp").textContent = "Error: " + res.status;
+          return;
+        }
+
+        const data = await res.json();
+
+        document.querySelector("#temp").textContent =
+          data.current.temperature_2m + " °C";
+      }
+
+      showTemperature();
+    </script>
+  </body>
+</html>

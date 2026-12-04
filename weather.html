@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Temperature at UTHM</h1>
+    <p id="temp">Loading...</p>
+    <script>
+      const url =
+        "https://api.open-meteo.com/v1/forecast" +
+        "?latitude=1.86&longitude=103.09&current=temperature_2m";
+
+      async function showTemperature() {
+        const res = await fetch(url); // 1. call the API
+        if (!res.ok) {
+          // 2. did it work?
+          document.querySelector("#temp").textContent = "Error: " + res.status;
+          return;
+        }
+        const data = await res.json(); // 3. JSON -> object
+        document.querySelector("#temp").textContent =
+          data.current.temperature_2m + " °C"; // 4. show it
+      }
+      showTemperature();
+    </script>
+  </body>
+</html>
